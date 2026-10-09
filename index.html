@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liquid Buton Test Sayfası</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Phosphor Icons CDN -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+  <!-- Yüzen Bağımsız Navbar (Floating Island Navbar) -->
+  <nav class="floating-navbar" aria-label="Ana Gezinme Menüsü">
+    <div class="floating-nav-inner">
+      <!-- Tek Buton: İçindekiler Menüsü (En Sola Yaslı) -->
+      <div class="floating-nav-dropdown" id="nav-toc-dropdown">
+        <button class="floating-toc-trigger" id="toc-trigger-btn" aria-haspopup="true" aria-expanded="false" title="Sayfa İçindekiler Tablosu">
+          <i class="ph ph-list-dashes toc-icon-main"></i>
+          <span>İçindekiler</span>
+          <i class="ph ph-caret-down toc-caret"></i>
+        </button>
+
+        <div class="floating-toc-menu" id="toc-menu" role="menu" aria-label="İçindekiler Menüsü">
+          <a href="#section-sidebar" class="toc-item" role="menuitem">
+            <span class="toc-item-icon"><i class="ph ph-sidebar"></i></span>
+            <div class="toc-item-info">
+              <span class="toc-item-title">1. Navigasyon Butonları</span>
+              <span class="toc-item-desc">Sidebar & Daraltılmış Mod</span>
+            </div>
+          </a>
+          <a href="#section-morph" class="toc-item" role="menuitem">
+            <span class="toc-item-icon"><i class="ph ph-arrows-clockwise"></i></span>
+            <div class="toc-item-info">
+              <span class="toc-item-title">2. Morfing Submit</span>
+              <span class="toc-item-desc">Dinamik Halka Dönüşümü</span>
+            </div>
+          </a>
+          <a href="#section-banner" class="toc-item" role="menuitem">
+            <span class="toc-item-icon"><i class="ph ph-sparkle"></i></span>
+            <div class="toc-item-info">
+              <span class="toc-item-title">3. Aksiyon Butonları</span>
+              <span class="toc-item-desc">Banner & Sheen Sweep</span>
+            </div>
+          </a>
+          <a href="#section-segmented" class="toc-item" role="menuitem">
+            <span class="toc-item-icon"><i class="ph ph-tabs"></i></span>
+            <div class="toc-item-info">
+              <span class="toc-item-title">4. Akışkan Cam Sekmeler</span>
+              <span class="toc-item-desc">Segmented Control & Sürükleme</span>
+            </div>
+          </a>
+          <a href="#section-sizes" class="toc-item" role="menuitem">
+            <span class="toc-item-icon"><i class="ph ph-ruler"></i></span>
+            <div class="toc-item-info">
+              <span class="toc-item-title">5. Boyut Hiyerarşisi</span>
+              <span class="toc-item-desc">lg, md, sm, xs Boyutları</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Başlık / Marka Yazısı -->
+      <a href="#" class="floating-nav-brand">
+        <span class="floating-nav-title">Liquid Button from Pulsar Series</span>
+      </a>
+
+      <div class="floating-nav-actions">
+        <!-- Tema Değiştirme Butonu (Koyu / Açık Mod) -->
+        <button class="lb-btn lb-ghost lb-sm" id="theme-toggle-btn" title="Koyu / Açık Tema Değiştir">
+          <i class="ph ph-moon" id="theme-icon"></i>
+          <span id="theme-btn-label">Koyu Mod</span>
+        </button>
+
+        <button class="lb-btn lb-glass-teal lb-sm" id="floating-nav-cta">
+          <i class="ph ph-rocket-launch"></i>
+          <span>Keşfet</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="logo">
+          <h1>Pulsar Serisi Liquid Button</h1>
+        </div>
+        <div class="header-actions">
+          <!-- İnteraktif Modal Açma Butonu -->
+          <button class="lb-btn lb-glass-teal lb-sm" id="open-studio-modal-btn">
+            <i class="ph ph-sliders"></i>
+            <span>Buton Stüdyosu Modalı</span>
+          </button>
+        </div>
+      </div>
+      <p class="subtitle">
+        Modern web uygulamaları, yönetim panelleri ve modal etkileşimleri için 4 katmanlı optik cam fiziği, 120 FPS akıcılık ve Apple HIG standartlarında buton test alanı.
+      </p>
+      <!-- Standart Rozetleri -->
+      <!--<div class="spec-highlights">
+        <span class="spec-chip"><i class="ph ph-sun"></i> Specular Crest (1.5px Üst Işık)</span>
+        <span class="spec-chip"><i class="ph ph-layers"></i> 4-Katman Depth Caustics</span>
+        <span class="spec-chip"><i class="ph ph-sparkle"></i> Sheen Sweep (25° Işık Süzülmesi)</span>
+        <span class="spec-chip"><i class="ph ph-arrows-in"></i> Micro-Press Spring (Yaylanma)</span>
+        <span class="spec-chip"><i class="ph ph-arrows-clockwise"></i> Morphing Submit (Yükleme Dairesi)</span> -->
+      </div>
+    </header>
+
+    <main class="content-grid">
+
+      <!-- 1. Arketip 1, 2 ve 3: Sidebar Navigasyon Butonları & Collapsed Mod -->
+      <section class="card" id="section-sidebar">
+        <div class="card-header">
+          <h2>
+            <i class="ph ph-sidebar"></i>
+            <span>1. Sidebar Navigasyon Butonları</span>
+          </h2>
+          <span class="tag">Arketip 1, 2 & 3 • 44px HIG</span>
+        </div>
+        <p class="card-desc">
+          Sabit 44px yükseklik, 24x24px ikon yuvası ve menü daraltıldığında (collapsed) yumuşakça gizlenen metin desteği.
+        </p>
+
+        <div class="sidebar-showcase">
+          <!-- Canlı Sidebar Simülasyonu -->
+          <nav class="sidebar-demo" id="demo-sidebar" aria-label="Uygulama Gezinme Menüsü">
+            <div class="sidebar-header">
+              <span class="sidebar-header-icon"><i class="ph ph-sparkle"></i></span>
+              <strong class="sidebar-header-text">Yönetim Paneli</strong>
+            </div>
+
+            <!-- Arketip 2: Aktif Nav Linki -->
+            <button class="lb-btn lb-nav active" data-nav="dashboard" id="nav-btn-1">
+              <span class="lb-nav-icon"><i class="ph ph-squares-four"></i></span>
+              <span class="lb-nav-text">Gösterge Paneli</span>
+            </button>
+
+            <!-- Arketip 1: Standart Nav Linkleri -->
+            <button class="lb-btn lb-nav" data-nav="projects" id="nav-btn-2">
+              <span class="lb-nav-icon"><i class="ph ph-folder"></i></span>
+              <span class="lb-nav-text">Projeler & Görevler</span>
+            </button>
+
+            <button class="lb-btn lb-nav" data-nav="analytics" id="nav-btn-3">
+              <span class="lb-nav-icon"><i class="ph ph-chart-line-up"></i></span>
+              <span class="lb-nav-text">Analitik & Raporlar</span>
+            </button>
+
+            <button class="lb-btn lb-nav" data-nav="team" id="nav-btn-4">
+              <span class="lb-nav-icon"><i class="ph ph-users"></i></span>
+              <span class="lb-nav-text">Ekip & Kullanıcılar</span>
+            </button>
+
+            <button class="lb-btn lb-nav" data-nav="settings" id="nav-btn-5">
+              <span class="lb-nav-icon"><i class="ph ph-gear"></i></span>
+              <span class="lb-nav-text">Sistem Ayarları</span>
+            </button>
+
+            <!-- Arketip 3: Logout / Riskli Eylem Nav Linki -->
+            <button class="lb-btn lb-logout" id="nav-logout-btn" style="margin-top: 12px;">
+              <span class="lb-nav-icon"><i class="ph ph-sign-out"></i></span>
+              <span class="lb-nav-text">Oturumu Kapat</span>
+            </button>
+          </nav>
+
+          <!-- Canlı Çalışma Alanı (İçerik Sahnesi) -->
+          <div class="sidebar-stage" id="sidebar-stage">
+            <!-- Üst Bar -->
+            <div class="stage-top-bar">
+              <div class="stage-breadcrumb">
+                <span>Sizin Projeniz</span>
+                <i class="ph ph-caret-right" style="font-size: 0.75rem;"></i>
+                <strong id="current-page-label">Gösterge Paneli</strong>
+                  <span class="pulse-dot"></span>
+                  BU ÖRNEK BİR SAYFADIR.
+                </span>
+              </div>
+              <button class="lb-btn lb-glass-indigo lb-sm" id="toggle-sidebar-collapse">
+                <i class="ph ph-sidebar-simple"></i>
+                <span id="collapse-btn-text">Sidebar'ı Daralt (68px)</span>
+              </button>
+            </div>
+
+            <!-- Sayfa Bilgisi -->
+            <div class="stage-info">
+              <h3 class="stage-heading" id="active-page-heading">Gösterge Paneli</h3>
+              <p class="stage-desc" id="active-page-desc">
+                Proje metriklerini, kullanıcı aktivitelerini ve sistem durumunu canlı olarak izleyin.
+              </p>
+            </div>
+
+            <!-- Mini Metrik Kartları -->
+            <div class="stage-metrics-grid" id="stage-metrics-grid">
+              <div class="metric-card" id="metric-card-1">
+                <div class="metric-header">
+                  <span>Aktif Projeler</span>
+                  <i class="metric-icon ph ph-folder"></i>
+                </div>
+                <div class="metric-value">28 Proje</div>
+                <div class="metric-sub">+4 bu hafta</div>
+              </div>
+
+              <div class="metric-card" id="metric-card-2">
+                <div class="metric-header">
+                  <span>Kullanıcılar</span>
+                  <i class="metric-icon ph ph-users"></i>
+                </div>
+                <div class="metric-value">1,420 Üye</div>
+                <div class="metric-sub">%99.4 memnuniyet</div>
+              </div>
+
+              <div class="metric-card" id="metric-card-3">
+                <div class="metric-header">
+                  <span>Sistem Durumu</span>
+                  <i class="metric-icon ph ph-check-circle"></i>
+                </div>
+                <div class="metric-value">%99.9 Açık</div>
+                <div class="metric-sub">Kesintisiz 120 FPS</div>
+              </div>
+            </div>
+
+            <!-- Çalışma Alanı Aksiyon Butonları -->
+            <div class="stage-actions">
+              <button class="lb-btn lb-glass-teal lb-sm" id="stage-action-primary">
+                <i class="ph ph-plus-circle"></i>
+                <span id="stage-action-primary-text">Yeni Proje Ekle</span>
+              </button>
+              <button class="lb-btn lb-ghost lb-sm" id="stage-action-refresh">
+                <i class="ph ph-arrows-clockwise"></i>
+                <span>Verileri Yenile</span>
+              </button>
+              <button class="lb-btn lb-ghost lb-sm" id="stage-action-filter">
+                <i class="ph ph-funnel"></i>
+                <span>Filtrele</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Arketip 4: Morphing Submit Butonları -->
+      <section class="card" id="section-morph">
+        <div class="card-header">
+          <h2>
+            <i class="ph ph-arrows-clockwise"></i>
+            <span>2. Morfing Submit Butonları</span>
+          </h2>
+          <span class="tag">Arketip 4 • 155px → 44px Daire</span>
+        </div>
+        <p class="card-desc">
+          Tıklandığında donma hissi yaratmadan kendi içine büzüşen ve dönen spinner halkasına dönüşen cam form gönderme butonu.
+        </p>
+
+        <div class="morph-showcase">
+          <div class="morph-actions">
+            <!-- Ana Morfing Buton 1 (Teal) -->
+            <button class="lb-btn lb-morph-submit" id="morph-btn-1">
+              <span class="lb-morph-content">
+                <i class="ph ph-floppy-disk"></i>
+                <span>Değişiklikleri Kaydet</span>
+              </span>
+              <span class="lb-morph-spinner"></span>
+            </button>
+
+            <!-- Ana Morfing Buton 2 (Indigo) -->
+            <button class="lb-btn lb-morph-submit lb-glass-indigo" id="morph-btn-2" style="background: var(--lb-glass-bg-indigo); border-color: rgba(99, 102, 241, 0.4); border-top: var(--lb-crest-indigo); box-shadow: var(--lb-shadow-indigo);">
+              <span class="lb-morph-content">
+                <i class="ph ph-paper-plane-tilt"></i>
+                <span>Raporu Gönder</span>
+              </span>
+              <span class="lb-morph-spinner"></span>
+            </button>
+
+            <!-- Manuel Yükleme Durumu Aç/Kapa Düğmesi -->
+            <button class="lb-btn lb-ghost lb-sm" id="manual-toggle-morph">
+              <i class="ph ph-toggle-left"></i>
+              <span>Yükleme Durumunu Elle Değiştir</span>
+            </button>
+          </div>
+          <div class="morph-hint">
+            <i class="ph ph-info"></i>
+            <span>Yukarıdaki morfing butonlara tıklayarak 2.5 saniyelik otomatik simülasyonu başlatabilirsiniz.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Arketip 5: Banner Glass & Temel Aksiyon Butonları -->
+      <section class="card" id="section-banner">
+        <div class="card-header">
+          <h2>
+            <i class="ph ph-sparkle"></i>
+            <span>3. Banner Glass & Aksiyon Butonları</span>
+          </h2>
+          <span class="tag">Arketip 5 • Sheen Sweep & 4-Katman Derinlik</span>
+        </div>
+        <p class="card-desc">
+          Üzerine gelindiğinde (hover) 25° açıyla süzülen ışık yansıması (Sheen Sweep) ve 4 katmanlı optik derinlik aurası.
+        </p>
+
+        <div class="button-row">
+          <!-- Teal Cam (Onayla / Kaydet) -->
+          <button class="lb-btn lb-glass-teal lb-banner-glass" id="btn-banner-teal">
+            <i class="ph ph-check-circle"></i>
+            <span>Onayla ve Kaydet</span>
+          </button>
+
+          <!-- Indigo Cam (Yeni Ekle) -->
+          <button class="lb-btn lb-glass-indigo lb-banner-glass" id="btn-banner-indigo">
+            <i class="ph ph-rocket"></i>
+            <span>Yeni Proje Başlat</span>
+          </button>
+
+          <!-- Rose Cam (Sil / Tehlikeli) -->
+          <button class="lb-btn lb-glass-rose lb-banner-glass" id="btn-banner-rose">
+            <i class="ph ph-trash"></i>
+            <span>Öğeyi Kalıcı Sil</span>
+          </button>
+
+          <!-- Ghost Cam (Vazgeç) -->
+          <button class="lb-btn lb-ghost lb-banner-glass" id="btn-banner-ghost">
+            <i class="ph ph-x"></i>
+            <span>Vazgeç / İptal</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Segmented Liquid Slider (Akışkan Cam Sekmeler) -->
+      <section class="card" id="section-segmented">
+        <div class="card-header">
+          <h2>
+            <i class="ph ph-tabs"></i>
+            <span>4. Akışkan Cam Sekmeler (Segmented Control)</span>
+          </h2>
+          <span class="tag">Pulsar Segmented Glass</span>
+        </div>
+        <p class="card-desc">
+          Tıklayarak veya basılı tutup kaydırarak (press & drag) 120 FPS akışkan cam lensiyle sekmeler arası geçiş yapabilirsiniz.
+        </p>
+
+        <div class="lb-segmented-track" role="tablist" id="segmented-track">
+          <!-- Akışkan Cam Kaydırıcı Lens (Pulsar Glass) -->
+          <div class="lb-segmented-slider" id="segmented-slider" aria-hidden="true"></div>
+          <button class="lb-segmented-item active" data-tab="genel" role="tab" aria-selected="true">
+            <i class="ph ph-squares-four"></i>
+            <span>Genel Bakış</span>
+          </button>
+          <button class="lb-segmented-item" data-tab="users" role="tab" aria-selected="false">
+            <i class="ph ph-users"></i>
+            <span>Kullanıcılar</span>
+          </button>
+          <button class="lb-segmented-item" data-tab="security" role="tab" aria-selected="false">
+            <i class="ph ph-shield-check"></i>
+            <span>Güvenlik & İzinler</span>
+          </button>
+          <button class="lb-segmented-item" data-tab="notifications" role="tab" aria-selected="false">
+            <i class="ph ph-bell"></i>
+            <span>Bildirim Ayarları</span>
+          </button>
+          <button class="lb-segmented-item" data-tab="billing" role="tab" aria-selected="false">
+            <i class="ph ph-credit-card"></i>
+            <span>Faturalandırma</span>
+          </button>
+        </div>
+
+        <!-- En Alttaki Özel Model Tanıtım Bloğu (Pulsar Glass Promo) -->
+        <div class="slider-promo-box">
+          <div class="slider-promo-header">
+            <h3 class="slider-promo-title">
+              AYRICA En Baştan Sona Sadece Kaydırma Mekanizması İçin:<br>
+              <span class="slider-promo-gradient">Pulsar Serisi Liquid Slider Canlı Modeli</span>
+            </h3>
+            <p class="slider-promo-desc">
+              Fiziksel optik kırılma, 6 katmanlı taç cam lensi, dinamik genişlik morflaması ve manyetik yaylanma mekanizmasının saf halini inceleyin.
+            </p>
+          </div>
+
+          <div class="slider-promo-action">
+            <a href="https://liquidslider.netlify.app" target="_blank" rel="noopener noreferrer" class="lb-btn lb-glass-indigo lb-banner-glass slider-promo-btn">
+              <i class="ph ph-arrow-square-out"></i>
+              <span>Canlı Modeli İnceleyin</span>
+            </a>
+          </div>
+
+          <hr class="slider-promo-divider">
+
+          
+        </div>
+      </section>
+
+      <!-- 5. Buton Boyutları & Erişilebilirlik -->
+      <section class="card" id="section-sizes">
+        <div class="card-header">
+          <h2>
+            <i class="ph ph-selection"></i>
+            <span>5. Boyutlar ve Durumlar</span>
+          </h2>
+          <span class="tag">HIG 44px Dokunma Standardı</span>
+        </div>
+        <p class="card-desc">
+          Küçük (36px), Standart HIG (44px), Büyük Banner (48px) ve devre dışı (disabled) erişilebilirlik durumu.
+        </p>
+
+        <div class="button-row">
+          <button class="lb-btn lb-glass-teal lb-sm" id="btn-size-sm">
+            <i class="ph ph-sparkle"></i>
+            <span>Küçük (36px)</span>
+          </button>
+          <button class="lb-btn lb-glass-teal" id="btn-size-md">
+            <i class="ph ph-sparkle"></i>
+            <span>Standart HIG (44px)</span>
+          </button>
+          <button class="lb-btn lb-glass-teal lb-banner-glass" id="btn-size-lg">
+            <i class="ph ph-sparkle"></i>
+            <span>Büyük Banner (48px)</span>
+          </button>
+          <button class="lb-btn lb-glass-teal" disabled id="btn-size-disabled">
+            <i class="ph ph-prohibit"></i>
+            <span>Devre Dışı (Disabled)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. Canlı Tıklama ve Olay Günlüğü -->
+      <section class="card log-card">
+        <div class="card-header">
+          <h2>
+            <i class="ph ph-terminal-window"></i>
+            <span>Tıklama ve Mikro-Etkileşim Günlüğü</span>
+          </h2>
+          <button class="lb-btn lb-ghost lb-sm" id="clear-log-btn">
+            <i class="ph ph-trash"></i>
+            <span>Temizle</span>
+          </button>
+        </div>
+        <div class="log-container" id="log-container">
+          <div class="log-placeholder">Herhangi bir liquid butona tıkladığınızda optik tetikleme kaydı burada listelenir...</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Site Altbilgisi (Footer) -->
+    <footer class="app-footer">
+      <div class="skill-promo-section">
+        <h2 class="skill-promo-title">
+          Or Automate Integration with<br>
+          <span class="skill-promo-gradient">SKILL.md for AI Agents</span>
+        </h2>
+        <p class="skill-promo-desc">
+          Feed the comprehensive <code class="skill-code-badge">skill/SKILL.md</code> engineering blueprint directly into AI coding assistants (such as Antigravity, Claude Code, Cursor, or GitHub Copilot) as a project skill. Let AI automatically generate, convert, and configure 120 FPS Pulsar Glass components across your codebase with zero manual effort.
+        </p>
+      </div>
+
+      <hr class="skill-promo-divider">
+
+      <p class="footer-text">
+        <strong>Liquid Button</strong> · Created by Mustafa Tıraş.
+      </p>
+    </footer>
+  </div>
+
+  <!-- İnteraktif Buton Yapılandırma Modalı -->
+  <div class="modal-backdrop" id="studio-modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">
+          <i class="ph ph-sliders"></i>
+          <span>Liquid Button Studio Modalı</span>
+        </h3>
+        <button class="modal-close-btn" id="close-modal-btn" aria-label="Kapat">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>
+          Buton varyantlarını, simgeleri, renkleri ve durumları özelleştirebileceğiniz interaktif stüdyoya doğrudan erişebilirsiniz.
+        </p>
+        <div class="modal-sample-actions">
+          <a href="liquid_button/modal.html" class="lb-btn lb-glass-teal" style="text-decoration: none;">
+            <i class="ph ph-arrow-square-out"></i>
+            <span>Tam Ekran Studio'yu Aç (modal.html)</span>
+          </a>
+          <button class="lb-btn lb-morph-submit lb-glass-indigo" id="modal-morph-test-btn">
+            <span class="lb-morph-content">
+              <i class="ph ph-rocket"></i>
+              <span>Modal İçi Yükleme Testi</span>
+            </span>
+            <span class="lb-morph-spinner"></span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="lb-btn lb-ghost" id="modal-cancel-btn">Kapat</button>
+        <button class="lb-btn lb-glass-teal" id="modal-confirm-btn">
+          <i class="ph ph-check"></i>
+          <span>Onayla</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="liquid_button/liquid-button.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
