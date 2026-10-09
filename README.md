@@ -197,7 +197,7 @@ Bu depoda bulunan `skill.md` dosyası, yapay zeka ajanlarına (Google Antigravit
 ## 👨‍💻 Geliştirici
 
 **Mustafa Tıraş**
-- 🌐 GitHub: [@mustafatiras](https://github.com/mustafatiras)
+- 🌐 GitHub: [@mustafatiras](https://github.com/21stStarstreet)
 - 💼 Uzmanlık: Frontend Mimarisi, UI/UX Fizik Simülasyonları, Design Systems & AI Destekli Kodlama
 
 ---
