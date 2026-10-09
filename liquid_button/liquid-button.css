@@ -1,0 +1,799 @@
+/**
+ * Liquid Button: Ultra-Premium Cam ve Akışkan Buton Kütüphanesi
+ * Standart: Apple HIG & Modern Tasarım Sistemleri
+ * Optik Cam Mimarisi: Specular Crest, 4-Katman Depth Caustics, Sheen Sweep, Micro-Press
+ */
+
+:root {
+  /* Koyu Tema (Dark Mode - Varsayılan) */
+  --lb-bg-surface: #070D18;
+  --lb-text-main: #FFFFFF;
+  --lb-text-muted: #94A8BE;
+  --lb-border-subtle: rgba(255, 255, 255, 0.08);
+  
+  /* Specular Crest (Üst Tepe Işığı) */
+  --lb-crest-default: 1.5px solid rgba(255, 255, 255, 0.45);
+  --lb-crest-teal: 1.5px solid rgba(94, 234, 212, 0.70);
+  --lb-crest-indigo: 1.5px solid rgba(165, 180, 252, 0.70);
+  --lb-crest-rose: 1.5px solid rgba(253, 164, 175, 0.70);
+  --lb-crest-light: 1.5px solid #FFFFFF;
+
+  /* Cam Degradeleri (Gradients) */
+  --lb-glass-bg-nav: rgba(255, 255, 255, 0.03);
+  --lb-glass-bg-nav-hover: rgba(255, 255, 255, 0.07);
+  --lb-glass-bg-teal: linear-gradient(135deg, rgba(20, 184, 166, 0.30) 0%, rgba(13, 148, 136, 0.15) 100%);
+  --lb-glass-bg-indigo: linear-gradient(135deg, rgba(99, 102, 241, 0.32) 0%, rgba(79, 70, 229, 0.16) 100%);
+  --lb-glass-bg-rose: linear-gradient(135deg, rgba(244, 63, 94, 0.28) 0%, rgba(225, 29, 72, 0.14) 100%);
+
+  /* Renk Vurguları (Accents) */
+  --lb-accent-teal: #14b8a6;
+  --lb-accent-indigo: #6366f1;
+  --lb-accent-rose: #f43f5e;
+
+  /* Optik 4-Katman Gölgeler (Depth Caustics - Dark Mode) */
+  --lb-shadow-teal: 
+    0 4px 20px rgba(20, 184, 166, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.50),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.30);
+
+  --lb-shadow-indigo: 
+    0 4px 20px rgba(99, 102, 241, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.50),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.30);
+
+  --lb-shadow-rose: 
+    0 4px 20px rgba(244, 63, 94, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.50),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.30);
+
+  --lb-shadow-nav-active: 
+    0 4px 16px rgba(20, 184, 166, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
+
+  --lb-shadow-ghost:
+    0 2px 8px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+  /* Apple Spring Eğrisi */
+  --lb-spring: cubic-bezier(0.19, 1.35, 0.32, 1);
+  --lb-morph-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --lb-sheen-ease: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Açık Tema (Light Mode) */
+[data-theme="light"] {
+  --lb-bg-surface: #EDF4FB;
+  --lb-text-main: #0F172A;
+  --lb-text-muted: #475569;
+  --lb-border-subtle: rgba(15, 23, 42, 0.08);
+
+  --lb-crest-default: 1.5px solid #FFFFFF;
+  --lb-crest-teal: 1.5px solid #FFFFFF;
+  --lb-crest-indigo: 1.5px solid #FFFFFF;
+  --lb-crest-rose: 1.5px solid #FFFFFF;
+
+  --lb-glass-bg-nav: rgba(255, 255, 255, 0.55);
+  --lb-glass-bg-nav-hover: rgba(255, 255, 255, 0.85);
+  --lb-glass-bg-teal: linear-gradient(135deg, #ffffff 0%, #ceebf9 100%);
+  --lb-glass-bg-indigo: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+  --lb-glass-bg-rose: linear-gradient(135deg, #ffffff 0%, #ffe4e6 100%);
+
+  --lb-shadow-teal: 
+    0 6px 18px rgba(14, 165, 233, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.06),
+    inset 0 1.5px 2px #FFFFFF,
+    inset 0 -1px 2px rgba(14, 165, 233, 0.15);
+
+  --lb-shadow-indigo: 
+    0 6px 18px rgba(99, 102, 241, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.06),
+    inset 0 1.5px 2px #FFFFFF,
+    inset 0 -1px 2px rgba(99, 102, 241, 0.15);
+
+  --lb-shadow-rose: 
+    0 6px 18px rgba(244, 63, 94, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.06),
+    inset 0 1.5px 2px #FFFFFF,
+    inset 0 -1px 2px rgba(244, 63, 94, 0.15);
+
+  --lb-shadow-nav-active: 
+    0 6px 18px rgba(14, 165, 233, 0.14),
+    inset 0 1.5px 2px #FFFFFF;
+
+  --lb-shadow-ghost:
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.80);
+}
+
+/* ==========================================================================
+   1. Temel Liquid Button (Base Glass Component)
+   ========================================================================== */
+
+.lb-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  
+  /* HIG Dokunma ve Boşluk Standardı (İçerik Sınırlara Asla Sıfır Yapışmaz) */
+  height: 44px;
+  min-height: 44px;
+  padding: 10px 20px;
+  
+  /* GPU Donanım Hızlandırma & 120 FPS */
+  transform: translateZ(0);
+  will-change: transform, box-shadow;
+  
+  /* Optik Cam Temeli */
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  
+  /* Yumuşak Geçişler */
+  transition: transform 0.28s var(--lb-spring),
+              background 0.25s ease,
+              border-color 0.25s ease,
+              box-shadow 0.25s ease,
+              color 0.2s ease,
+              opacity 0.2s ease;
+  outline: none;
+}
+
+.lb-btn i,
+.lb-btn svg {
+  font-size: 1.15rem;
+  line-height: 1;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mikro-Press Hissi (Yaylanma) */
+.lb-btn:active:not(:disabled):not(.is-loading) {
+  transform: translateY(1px) scale(0.97);
+  transition-duration: 0.1s;
+}
+
+.lb-btn:focus-visible {
+  outline: 2px solid var(--lb-accent-teal);
+  outline-offset: 3px;
+}
+
+.lb-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+  filter: grayscale(0.5);
+}
+
+/* ==========================================================================
+   2. Sheen Sweep (Işık Süzülmesi Efekti - ::after)
+   ========================================================================== */
+
+.lb-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.22) 50%, 
+    transparent 100%
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  transition: left 0.75s var(--lb-sheen-ease);
+  z-index: 2;
+}
+
+.lb-btn:hover::after {
+  left: 150%;
+}
+
+/* ==========================================================================
+   3. Arketip 1 & 2: Sidebar Nav Link (.lb-nav & .lb-nav.active)
+   ========================================================================== */
+
+.lb-btn.lb-nav {
+  height: 44px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  justify-content: flex-start;
+  color: var(--lb-text-muted);
+  background: var(--lb-glass-bg-nav);
+  border: 1px solid var(--lb-border-subtle);
+  border-top: var(--lb-crest-default);
+  box-shadow: var(--lb-shadow-ghost);
+}
+
+.lb-btn.lb-nav:hover:not(.active):not(:disabled) {
+  background: var(--lb-glass-bg-nav-hover);
+  color: var(--lb-text-main);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.lb-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  transition: transform 0.2s var(--lb-spring);
+}
+
+.lb-nav:hover .lb-nav-icon {
+  transform: scale(1.08);
+}
+
+.lb-nav-text {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Aktif Nav Linki (Active State) */
+.lb-btn.lb-nav.active {
+  background: var(--lb-glass-bg-teal);
+  color: #FFFFFF;
+  border: 1px solid rgba(20, 184, 166, 0.40);
+  border-top: var(--lb-crest-teal);
+  box-shadow: var(--lb-shadow-nav-active);
+  font-weight: 600;
+}
+
+[data-theme="light"] .lb-btn.lb-nav.active {
+  color: #0F766E; /* Derin teal kontrast */
+  border-color: rgba(14, 165, 233, 0.35);
+  border-top: var(--lb-crest-light);
+}
+
+.lb-btn.lb-nav.active .lb-nav-icon {
+  color: #5EEAD4;
+}
+
+[data-theme="light"] .lb-btn.lb-nav.active .lb-nav-icon {
+  color: #0F766E;
+}
+
+/* ==========================================================================
+   4. Arketip 3: Logout / Riskli Eylem Nav (.lb-logout)
+   ========================================================================== */
+
+.lb-btn.lb-logout {
+  height: 44px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  justify-content: flex-start;
+  color: #FB7185;
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.20);
+  border-top: var(--lb-crest-rose);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.lb-btn.lb-logout:hover:not(:disabled) {
+  background: var(--lb-glass-bg-rose);
+  color: #FFFFFF;
+  border-color: rgba(244, 63, 94, 0.45);
+  box-shadow: var(--lb-shadow-rose);
+}
+
+[data-theme="light"] .lb-btn.lb-logout {
+  background: rgba(254, 242, 242, 0.85);
+  border-color: rgba(254, 205, 211, 0.9);
+  color: #E11D48;
+}
+
+[data-theme="light"] .lb-btn.lb-logout:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ffffff 0%, #ffe4e6 100%);
+  color: #BE123C;
+}
+
+/* ==========================================================================
+   5. Arketip 4: Morphing Submit Butonu (.lb-morph-submit)
+   ========================================================================== */
+
+.lb-btn.lb-morph-submit {
+  min-width: 180px;
+  width: auto;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 10px;
+  background: var(--lb-glass-bg-teal);
+  color: #FFFFFF;
+  border: 1px solid rgba(20, 184, 166, 0.40);
+  border-top: var(--lb-crest-teal);
+  box-shadow: var(--lb-shadow-teal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.4s var(--lb-morph-ease),
+              min-width 0.4s var(--lb-morph-ease),
+              padding 0.4s var(--lb-morph-ease),
+              border-radius 0.4s var(--lb-morph-ease),
+              transform 0.28s var(--lb-spring),
+              box-shadow 0.25s ease;
+}
+
+[data-theme="light"] .lb-btn.lb-morph-submit {
+  color: #0F766E;
+  font-weight: 600;
+  border-color: rgba(14, 165, 233, 0.35);
+  border-top: var(--lb-crest-light);
+}
+
+.lb-morph-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  white-space: nowrap;
+}
+
+.lb-morph-spinner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+[data-theme="light"] .lb-morph-spinner {
+  border-color: rgba(15, 118, 110, 0.25);
+  border-top-color: #0F766E;
+}
+
+/* Yükleme (Loading / Morfed) Durumu */
+.lb-btn.lb-morph-submit.is-loading {
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  pointer-events: none;
+  box-shadow: 0 0 24px rgba(20, 184, 166, 0.45);
+}
+
+.lb-btn.lb-morph-submit.is-loading .lb-morph-content {
+  opacity: 0;
+  transform: scale(0.5);
+  position: absolute;
+  pointer-events: none;
+}
+
+.lb-btn.lb-morph-submit.is-loading .lb-morph-spinner {
+  opacity: 1;
+  animation: lb-spin 0.75s linear infinite;
+}
+
+@keyframes lb-spin {
+  to { transform: rotate(360deg); }
+}
+
+.lb-btn.lb-morph-submit.lb-glass-indigo.is-loading {
+  background: var(--lb-glass-bg-indigo) !important;
+  box-shadow: 0 0 24px rgba(99, 102, 241, 0.50) !important;
+}
+
+[data-theme="light"] .lb-btn.lb-morph-submit.lb-glass-indigo .lb-morph-spinner {
+  border-color: rgba(67, 56, 202, 0.25);
+  border-top-color: #4338CA;
+}
+
+/* ==========================================================================
+   6. Arketip 5: Banner Glass & Aksiyon Butonları
+   ========================================================================== */
+
+/* Teal Cam */
+.lb-btn.lb-glass-teal {
+  background: var(--lb-glass-bg-teal);
+  color: #FFFFFF;
+  border: 1px solid rgba(20, 184, 166, 0.40);
+  border-top: var(--lb-crest-teal);
+  box-shadow: var(--lb-shadow-teal);
+}
+
+.lb-btn.lb-glass-teal:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.42) 0%, rgba(13, 148, 136, 0.22) 100%);
+  box-shadow: 0 6px 24px rgba(20, 184, 166, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+[data-theme="light"] .lb-btn.lb-glass-teal {
+  color: #0F766E;
+  font-weight: 600;
+  border-color: rgba(14, 165, 233, 0.35);
+  border-top: var(--lb-crest-light);
+}
+
+/* Indigo Cam */
+.lb-btn.lb-glass-indigo {
+  background: var(--lb-glass-bg-indigo);
+  color: #FFFFFF;
+  border: 1px solid rgba(99, 102, 241, 0.40);
+  border-top: var(--lb-crest-indigo);
+  box-shadow: var(--lb-shadow-indigo);
+}
+
+.lb-btn.lb-glass-indigo:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.45) 0%, rgba(79, 70, 229, 0.24) 100%);
+  box-shadow: 0 6px 24px rgba(99, 102, 241, 0.50), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+[data-theme="light"] .lb-btn.lb-glass-indigo {
+  color: #4338CA;
+  font-weight: 600;
+  border-color: rgba(99, 102, 241, 0.35);
+  border-top: var(--lb-crest-light);
+}
+
+/* Rose / Kırmızı Cam */
+.lb-btn.lb-glass-rose {
+  background: var(--lb-glass-bg-rose);
+  color: #FFFFFF;
+  border: 1px solid rgba(244, 63, 94, 0.40);
+  border-top: var(--lb-crest-rose);
+  box-shadow: var(--lb-shadow-rose);
+}
+
+.lb-btn.lb-glass-rose:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.45) 0%, rgba(225, 29, 72, 0.24) 100%);
+  box-shadow: 0 6px 24px rgba(244, 63, 94, 0.50), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+[data-theme="light"] .lb-btn.lb-glass-rose {
+  color: #BE123C;
+  font-weight: 600;
+  border-color: rgba(244, 63, 94, 0.35);
+  border-top: var(--lb-crest-light);
+}
+
+/* Ghost Cam */
+.lb-btn.lb-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--lb-text-muted);
+  border: 1px solid var(--lb-border-subtle);
+  border-top: var(--lb-crest-default);
+  box-shadow: var(--lb-shadow-ghost);
+}
+
+.lb-btn.lb-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--lb-text-main);
+  border-color: rgba(255, 255, 255, 0.20);
+}
+
+[data-theme="light"] .lb-btn.lb-ghost {
+  background: rgba(255, 255, 255, 0.65);
+  color: #334155;
+  border-color: rgba(15, 23, 42, 0.12);
+  border-top: var(--lb-crest-light);
+}
+
+[data-theme="light"] .lb-btn.lb-ghost:hover:not(:disabled) {
+  background: #FFFFFF;
+  color: #0F172A;
+}
+
+/* Banner Glass Büyük Eylem Butonu */
+.lb-btn.lb-banner-glass {
+  height: 48px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  gap: 10px;
+}
+
+/* Küçük (Compact) Boyut */
+.lb-btn.lb-sm {
+  height: 36px;
+  min-height: 36px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   7. Collapsed Sidebar Desteği (Daraltılmış Menü) - 120 FPS Akışkan Mimari
+   ========================================================================== */
+
+.sidebar-header {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0;
+  margin-bottom: 4px;
+  overflow: hidden;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.sidebar-header-icon {
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  color: #5EEAD4;
+}
+
+[data-theme="light"] .sidebar-header-icon {
+  color: #0F766E;
+}
+
+.sidebar-header-text {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--lb-text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 10px;
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.22s cubic-bezier(0.2, 0, 0, 1) 0.05s,
+              transform 0.26s cubic-bezier(0.2, 0, 0, 1) 0.05s;
+  will-change: opacity, transform;
+}
+
+.sidebar-demo {
+  width: 270px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--lb-border-subtle);
+  border-radius: 14px;
+  padding: 12px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  overflow: hidden;
+  contain: paint layout;
+  box-sizing: border-box;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  will-change: width;
+  /* Akışkan ve pürüzsüz Apple decelerate eğrisi (titreme ve reflow kasması yapmaz) */
+  transition: width 0.32s cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme="light"] .sidebar-demo {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(15, 23, 42, 0.10);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+/* Sidebar içindeki butonlar */
+.sidebar-demo .lb-btn.lb-nav,
+.sidebar-demo .lb-btn.lb-logout {
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.sidebar-demo .lb-nav-icon {
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.sidebar-demo .lb-nav-text {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  padding-right: 10px;
+  opacity: 1;
+  transform: translateX(0);
+  /* Genişlerken yumuşakça akıcı şekilde içeri süzülür */
+  transition: opacity 0.22s cubic-bezier(0.2, 0, 0, 1) 0.05s,
+              transform 0.26s cubic-bezier(0.2, 0, 0, 1) 0.05s;
+  will-change: opacity, transform;
+}
+
+/* Daraltılmış (Collapsed) Durum - 68px */
+.sidebar-demo.collapsed {
+  width: 68px;
+}
+
+.sidebar-demo.collapsed .lb-nav-text,
+.sidebar-demo.collapsed .sidebar-header-text {
+  opacity: 0;
+  transform: translateX(-10px);
+  pointer-events: none;
+  /* Kapanırken pürüzsüzce solarak kaybolur, takılma ve sıçrama yapmaz */
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* ==========================================================================
+   8. Segmented Glass Slider (Akışkan Sekmeler)
+   ========================================================================== */
+
+.lb-segmented-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid var(--lb-border-subtle);
+  border-top: var(--lb-crest-default);
+  padding: 4px;
+  border-radius: 12px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  gap: 4px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.lb-segmented-track.is-dragging {
+  cursor: grabbing;
+}
+
+.lb-segmented-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Kayan Akışkan Cam Lens (Pulsar Glass Slider) */
+.lb-segmented-slider {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: 38px;
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 1;
+  background: var(--lb-glass-bg-teal);
+  border: 1px solid rgba(20, 184, 166, 0.40);
+  border-top: var(--lb-crest-teal);
+  box-shadow: 0 4px 16px rgba(20, 184, 166, 0.28), 
+              0 2px 6px rgba(0, 0, 0, 0.35),
+              inset 0 1px 0 rgba(255, 255, 255, 0.40);
+  transform: translate3d(0, 0, 0);
+  will-change: transform, width;
+  transition: transform 0.38s cubic-bezier(0.19, 1.35, 0.32, 1),
+              width 0.38s cubic-bezier(0.19, 1.35, 0.32, 1);
+}
+
+.lb-segmented-slider.is-dragging {
+  box-shadow: 0 8px 24px rgba(20, 184, 166, 0.45), 
+              0 3px 8px rgba(0, 0, 0, 0.45),
+              inset 0 1.5px 0 rgba(255, 255, 255, 0.60);
+  transition: none !important;
+}
+
+.lb-segmented-item {
+  position: relative;
+  z-index: 2;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--lb-text-muted);
+  background: transparent !important;
+  border: none !important;
+  outline: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+  user-select: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.lb-segmented-item:hover {
+  color: var(--lb-text-main);
+}
+
+.lb-segmented-item.active {
+  color: #FFFFFF;
+  font-weight: 600;
+  text-shadow: 0 0 12px rgba(94, 234, 212, 0.35);
+}
+
+/* Açık Tema (Light Mode) */
+[data-theme="light"] .lb-segmented-track {
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .lb-segmented-slider {
+  background: #FFFFFF;
+  border: 1px solid rgba(14, 165, 233, 0.25);
+  border-top: 1.5px solid #FFFFFF;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08),
+              0 1px 3px rgba(0, 0, 0, 0.04),
+              inset 0 1px 0 #FFFFFF;
+}
+
+[data-theme="light"] .lb-segmented-slider.is-dragging {
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.20),
+              0 2px 6px rgba(15, 23, 42, 0.10),
+              inset 0 1.5px 0 #FFFFFF;
+}
+
+[data-theme="light"] .lb-segmented-item {
+  color: #64748B;
+}
+
+[data-theme="light"] .lb-segmented-item:hover {
+  color: #0F172A;
+}
+
+[data-theme="light"] .lb-segmented-item.active {
+  color: #0F766E;
+  font-weight: 600;
+  text-shadow: none;
+}

@@ -1,0 +1,139 @@
+@namespace liquid_button
+
+<button class="@ComputedClass"
+        style="@Style"
+        disabled="@(IsDisabled || IsLoading)"
+        @onclick="HandleClick"
+        @attributes="AdditionalAttributes">
+    @if (Variant == LiquidButtonVariant.MorphSubmit)
+    {
+        <span class="lb-morph-content">
+            @if (!string.IsNullOrEmpty(Icon))
+            {
+                <i class="@Icon"></i>
+            }
+            @if (ChildContent != null)
+            {
+                @ChildContent
+            }
+            else
+            {
+                <span>@Text</span>
+            }
+        </span>
+        <span class="lb-morph-spinner"></span>
+    }
+    else if (Variant == LiquidButtonVariant.Nav || Variant == LiquidButtonVariant.Logout)
+    {
+        @if (!string.IsNullOrEmpty(Icon))
+        {
+            <span class="lb-nav-icon"><i class="@Icon"></i></span>
+        }
+        <span class="lb-nav-text">
+            @if (ChildContent != null)
+            {
+                @ChildContent
+            }
+            else
+            {
+                @Text
+            }
+        </span>
+    }
+    else
+    {
+        @if (!string.IsNullOrEmpty(Icon))
+        {
+            <i class="@Icon"></i>
+        }
+        @if (ChildContent != null)
+        {
+            @ChildContent
+        }
+        else
+        {
+            <span>@Text</span>
+        }
+    }
+</button>
+
+@code {
+    public enum LiquidButtonVariant
+    {
+        GlassTeal,
+        GlassIndigo,
+        GlassRose,
+        Ghost,
+        Nav,
+        Logout,
+        MorphSubmit,
+        BannerGlass
+    }
+
+    public enum LiquidSidebarMode
+    {
+        Expanded,
+        Collapsed
+    }
+
+    [Parameter] public LiquidButtonVariant Variant { get; set; } = LiquidButtonVariant.GlassTeal;
+    [Parameter] public LiquidSidebarMode SidebarMode { get; set; } = LiquidSidebarMode.Expanded;
+    [Parameter] public string? Text { get; set; }
+    [Parameter] public string? Icon { get; set; }
+    [Parameter] public string? Href { get; set; }
+    [Parameter] public bool IsNavLink { get; set; }
+    [Parameter] public bool IsActive { get; set; }
+    [Parameter] public bool IsLoading { get; set; }
+    [Parameter] public bool IsDisabled { get; set; }
+    [Parameter] public string? Style { get; set; }
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string ComputedClass
+    {
+        get
+        {
+            var classes = new List<string> { "lb-btn" };
+            switch (Variant)
+            {
+                case LiquidButtonVariant.Nav:
+                    classes.Add("lb-nav");
+                    if (IsActive) classes.Add("active");
+                    break;
+                case LiquidButtonVariant.Logout:
+                    classes.Add("lb-logout");
+                    break;
+                case LiquidButtonVariant.MorphSubmit:
+                    classes.Add("lb-morph-submit");
+                    if (IsLoading) classes.Add("is-loading");
+                    break;
+                case LiquidButtonVariant.BannerGlass:
+                    classes.Add("lb-banner-glass lb-glass-teal");
+                    break;
+                case LiquidButtonVariant.GlassIndigo:
+                    classes.Add("lb-glass-indigo");
+                    break;
+                case LiquidButtonVariant.GlassRose:
+                    classes.Add("lb-glass-rose");
+                    break;
+                case LiquidButtonVariant.Ghost:
+                    classes.Add("lb-ghost");
+                    break;
+                case LiquidButtonVariant.GlassTeal:
+                default:
+                    classes.Add("lb-glass-teal");
+                    break;
+            }
+            if (!string.IsNullOrEmpty(Class)) classes.Add(Class);
+            return string.Join(" ", classes);
+        }
+    }
+
+    private async Task HandleClick(MouseEventArgs e)
+    {
+        if (IsDisabled || IsLoading) return;
+        await OnClick.InvokeAsync(e);
+    }
+}
